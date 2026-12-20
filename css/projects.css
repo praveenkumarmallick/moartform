@@ -1,0 +1,918 @@
+/* =========================================================
+   MOARTFORM — Projects Page Stylesheet
+   Palette, type, radius and spacing match the main site theme.
+   ========================================================= */
+
+:root {
+    /* ---- brand palette (matches rest of site) ---- */
+    --navy: #0c2430;
+    --teal: #18a08c;
+    --teal-dark: #128a78;
+    --ink: #12262f;
+    --muted: #6b7c82;
+    --bg-light: #f4f6f6;
+    --white: #ffffff;
+    --line: #e2e7e8;
+
+    /* ---- shared design tokens ---- */
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --shadow-card: 0 10px 24px rgba(12, 36, 48, .08);
+    --shadow-card-hover: 0 22px 40px rgba(12, 36, 48, .16);
+    --transition-fast: 220ms ease;
+    --transition-base: 320ms cubic-bezier(.4, 0, .2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 78px;
+    overflow-x: hidden;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--ink);
+    background: var(--white);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+.brand {
+    font-family: var(--font-heading);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* Lazy loading image support */
+img[loading="lazy"] {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+}
+
+img[loading="lazy"][src] {
+    animation: none;
+    background: none;
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: 200% 0;
+    }
+
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+button {
+    font-family: inherit;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+    width: 100%;
+}
+
+.eyebrow {
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: 600;
+    color: var(--teal);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    display: block;
+}
+
+/* ---------------- Buttons ---------------- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 26px;
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    white-space: nowrap;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.1);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.btn:hover::before {
+    opacity: 1;
+}
+
+.btn-teal {
+    background: var(--teal);
+    color: #fff;
+}
+
+.btn-teal:hover {
+    background: var(--teal-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(24, 160, 140, 0.3);
+}
+
+.btn-white {
+    background: #fff;
+    color: var(--navy);
+}
+
+.btn-white:hover {
+    background: #eef2f2;
+}
+
+.btn-outline-white {
+    background: transparent;
+    border-color: rgba(255, 255, 255, .6);
+    color: #fff;
+}
+
+.btn-outline-white:hover {
+    background: rgba(255, 255, 255, .12);
+}
+
+/* ================= HEADER / NAVBAR ================= */
+
+/* ================= PAGE HERO ================= */
+.page-hero {
+    position: relative;
+    min-height: 320px;
+    display: flex;
+    align-items: center;
+    padding-top: 78px;
+    background:
+        linear-gradient(100deg, rgba(8, 22, 29, .9) 0%, rgba(8, 22, 29, .72) 60%, rgba(8, 22, 29, .55) 100%),
+        url('../images/Terace\ View\ 1.png') center/cover no-repeat;
+}
+
+.page-hero-inner {
+    position: relative;
+    z-index: 2;
+    padding: 60px 0;
+    color: #fff;
+}
+
+.breadcrumb {
+    font-size: 13px;
+    color: #b6c6ca;
+    margin-bottom: 16px;
+    letter-spacing: .3px;
+}
+
+.breadcrumb a {
+    color: #b6c6ca;
+}
+
+.breadcrumb a:hover {
+    color: #fff;
+}
+
+.breadcrumb .sep {
+    margin: 0 8px;
+    color: #5c7278;
+}
+
+.breadcrumb .current {
+    color: var(--teal);
+}
+
+.page-hero h1 {
+    font-size: 40px;
+    font-weight: 700;
+    letter-spacing: -.5px;
+    max-width: 620px;
+    margin-bottom: 14px;
+}
+
+.page-hero p {
+    font-size: 14.5px;
+    color: #dbe6e8;
+    max-width: 540px;
+    line-height: 1.7;
+}
+
+/* ================= PROJECTS SECTION ================= */
+.projects-section {
+    padding: 96px 0 100px;
+}
+
+.section-head {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 44px;
+}
+
+.section-head .title {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -.4px;
+}
+
+.section-head .lede {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.8;
+    margin-top: 14px;
+}
+
+/* ---- Filter bar ---- */
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 50px;
+}
+
+.filter-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 30px;
+    padding: 10px 20px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.filter-btn .count {
+    background: var(--bg-light);
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 20px;
+    transition: all var(--transition-fast);
+}
+
+.filter-btn:hover {
+    border-color: var(--teal);
+    color: var(--teal);
+}
+
+.filter-btn:hover .count {
+    color: var(--teal);
+}
+
+.filter-btn.active {
+    background: var(--teal);
+    border-color: var(--teal);
+    color: #fff;
+}
+
+.filter-btn.active .count {
+    background: rgba(255, 255, 255, .25);
+    color: #fff;
+}
+
+.filter-btn:focus-visible {
+    outline: 2px solid var(--teal);
+    outline-offset: 2px;
+}
+
+/* ---- Projects grid ---- */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    /* desktop: 3 columns */
+    gap: 28px;
+}
+
+.projects-grid[hidden] {
+    display: none;
+}
+
+/* individual project card */
+.project-card {
+    position: relative;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: var(--shadow-card);
+    transition: transform var(--transition-base), box-shadow var(--transition-base), opacity var(--transition-base);
+    opacity: 0;
+    transform: translateY(18px) scale(.98);
+}
+
+/* entrance animation, triggered by JS adding .is-visible */
+.project-card.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.project-card:hover,
+.project-card:focus-within {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-card-hover);
+}
+
+.project-card:focus-visible {
+    outline: 2px solid var(--teal);
+    outline-offset: 3px;
+}
+
+/* filtering out / in transitions */
+.project-card.filtering-out {
+    opacity: 0;
+    transform: scale(.9);
+    pointer-events: none;
+}
+
+.card-media {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    /* preserves proportions, no distortion */
+    overflow: hidden;
+    background: var(--bg-light);
+}
+
+.card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 500ms ease, opacity 400ms ease;
+    opacity: 0;
+    /* fades in once loaded, see script.js */
+}
+
+.card-media img.loaded {
+    opacity: 1;
+}
+
+.project-card:hover .card-media img {
+    transform: scale(1.08);
+}
+
+/* subtle shimmer while the image is loading */
+.card-media::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(90deg, var(--bg-light) 25%, #eef1f1 37%, var(--bg-light) 63%);
+    background-size: 400% 100%;
+    animation: shimmer 1.4s ease infinite;
+    pointer-events: none;
+}
+
+.card-media img.loaded~.media-loaded-hide,
+.card-media.loaded::before {
+    display: none;
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: 100% 0;
+    }
+
+    100% {
+        background-position: 0 0;
+    }
+}
+
+.card-badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    z-index: 2;
+    background: rgba(9, 22, 28, .72);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .4px;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border-radius: 20px;
+    backdrop-filter: blur(3px);
+}
+
+.card-body {
+    padding: 20px 22px 24px;
+}
+
+.card-body h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.card-body .loc {
+    font-size: 12.5px;
+    color: var(--muted);
+    margin-bottom: 14px;
+}
+
+.card-view {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--teal);
+    text-transform: uppercase;
+    letter-spacing: .3px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* ---- No results state ---- */
+.no-results {
+    text-align: center;
+    padding: 70px 20px;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+}
+
+.no-results[hidden] {
+    display: none;
+}
+
+.no-results svg {
+    width: 44px;
+    height: 44px;
+    color: var(--teal);
+}
+
+.no-results h3 {
+    font-size: 19px;
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.no-results p {
+    font-size: 14px;
+}
+
+/* ================= CTA BAND ================= */
+.cta-band {
+    background: var(--teal);
+    padding: 56px 0;
+}
+
+.cta-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+    color: #fff;
+}
+
+.cta-inner h3 {
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.cta-inner p {
+    font-size: 14px;
+    color: #e7f6f3;
+}
+
+.cta-btns {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+/* ================= FOOTER ================= */
+.site-footer {
+    background: var(--navy);
+    color: #c4d3d7;
+    padding: 70px 0 24px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr 1fr 1fr;
+    gap: 34px;
+    margin-bottom: 50px;
+}
+
+.footer-brand p {
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 18px 0 20px;
+    color: #93a7ad;
+}
+
+.social-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.social-row a {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, .2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    color: #fff;
+    flex: 0 0 auto;
+}
+
+.site-footer h5 {
+    font-size: 13px;
+    letter-spacing: 1px;
+    color: #fff;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.site-footer ul li {
+    margin-bottom: 12px;
+    font-size: 13.5px;
+    color: #93a7ad;
+}
+
+.site-footer ul li a:hover {
+    color: var(--teal);
+}
+
+.contact-line {
+    display: flex;
+    gap: 10px;
+    font-size: 13.5px;
+    color: #93a7ad;
+    margin-bottom: 14px;
+    line-height: 1.5;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, .08);
+    padding-top: 22px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 12.5px;
+    color: #7c9095;
+}
+
+.footer-bottom a {
+    margin-left: 18px;
+    color: #7c9095;
+}
+
+/* ================= ENTRANCE / SCROLL REVEAL ================= */
+.reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity .6s ease, transform .6s ease;
+}
+
+.reveal.in {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =========================================================
+   RESPONSIVE
+   Breakpoints: 1200 (large tablet/small laptop) → 1024 (tablet
+   landscape) → 900 (nav collapses here, not 680 — this is the
+   key fix, since 6 links + a CTA button don't fit on iPad-width
+   screens) → 680 (large phone) → 480 (phone) → 380 (small phone)
+   ========================================================= */
+
+/* ---- Large tablet / small laptop ---- */
+@media (max-width: 1200px) {
+    .container {
+        padding: 0 20px;
+    }
+}
+
+/* ---- Tablet landscape: tighten nav before it needs to collapse ---- */
+@media (max-width: 1024px) {
+    .main-nav ul {
+        gap: 22px;
+    }
+
+    .nav-cta .btn {
+        padding: 11px 18px;
+        font-size: 13px;
+    }
+
+    .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* tablet: 2 columns */
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+}
+
+/* ---- Nav collapses to burger menu here (was 680, moved up to 900
+        so it triggers before links + CTA button start overlapping
+        on iPad-portrait and similar ~768–900px devices) ---- */
+@media (max-width: 900px) {
+
+    .main-nav,
+    .nav-cta .btn {
+        display: none;
+    }
+
+    .main-nav.is-open {
+        display: block;
+        position: absolute;
+        top: 100%;
+        left: 16px;
+        right: 16px;
+        z-index: 1001;
+        background: #0c2430;
+        border: 1px solid rgba(255, 255, 255, .1);
+        border-radius: var(--radius-md);
+        padding: 18px 20px;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, .28);
+        max-height: calc(100vh - 100px);
+        overflow-y: auto;
+    }
+
+    .main-nav.is-open ul {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+        flex-wrap: nowrap;
+    }
+
+    .main-nav.is-open a {
+        display: inline-block;
+        padding-bottom: 2px;
+        width: 100%;
+    }
+
+    .burger {
+        display: flex;
+    }
+
+    .page-hero h1 {
+        font-size: 34px;
+    }
+
+    .projects-section {
+        padding: 72px 0 80px;
+    }
+}
+
+/* ---- Large phone ---- */
+@media (max-width: 680px) {
+    .container {
+        width: 100%;
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    .nav-wrap {
+        height: 70px;
+        min-height: 70px;
+    }
+
+    .brand-logo-badge {
+        height: 44px;
+        max-height: 52px;
+        padding: 5px 8px;
+        border-radius: 8px;
+    }
+
+    .brand-logo-badge img {
+        max-width: clamp(96px, 34vw, 132px);
+    }
+
+    .main-nav.is-open {
+        top: 70px;
+    }
+
+    .page-hero {
+        min-height: 260px;
+        padding-top: 70px;
+    }
+
+    .page-hero h1 {
+        font-size: 28px;
+    }
+
+    .page-hero p {
+        font-size: 13.5px;
+    }
+
+    .page-hero-inner {
+        padding: 40px 0;
+    }
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    /* mobile: 1 column */
+    .section-head .title {
+        font-size: 26px;
+    }
+
+    .filters {
+        gap: 8px;
+    }
+
+    .filter-btn {
+        padding: 8px 14px;
+        font-size: 12px;
+    }
+
+    /* ---- CTA band stacks and centers ---- */
+    .cta-band {
+        padding: 44px 0;
+    }
+
+    .cta-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .cta-btns {
+        width: 100%;
+    }
+
+    .cta-btns .btn {
+        flex: 1 1 auto;
+        justify-content: center;
+    }
+
+    /* ---- Footer stacks to a single column ---- */
+    .site-footer {
+        padding: 50px 0 20px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+        margin-bottom: 32px;
+        text-align: left;
+    }
+
+    .footer-brand {
+        grid-column: auto;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        text-align: left;
+    }
+
+    .footer-bottom a {
+        margin-left: 0;
+        margin-right: 18px;
+    }
+
+}
+
+/* ---- Phone ---- */
+@media (max-width: 480px) {
+    .container {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    .brand-logo-badge img {
+        max-width: 34vw;
+    }
+
+    .page-hero h1 {
+        font-size: 24px;
+    }
+
+    .breadcrumb {
+        font-size: 12px;
+    }
+
+    .section-head .title {
+        font-size: 22px;
+    }
+
+    .section-head .lede {
+        font-size: 13.5px;
+    }
+
+    .card-body {
+        padding: 16px 18px 20px;
+    }
+
+    .card-body h3 {
+        font-size: 15px;
+    }
+
+    .cta-inner h3 {
+        font-size: 21px;
+    }
+
+    .cta-btns {
+        flex-direction: column;
+    }
+
+    .footer-grid {
+        gap: 26px;
+    }
+
+    .site-footer h5 {
+        margin-bottom: 14px;
+    }
+
+    .contact-line {
+        font-size: 13px;
+    }
+}
+
+/* ---- Small phone (older / narrow devices, e.g. iPhone SE / small Android) ---- */
+@media (max-width: 380px) {
+    .brand-logo-badge img {
+        max-width: 40vw;
+    }
+
+    .nav-cta,
+    .nav-wrap .nav-cta {
+        gap: 10px;
+    }
+
+    .burger {
+        padding: 4px;
+    }
+
+    .page-hero h1 {
+        font-size: 21px;
+    }
+
+    .filter-btn {
+        padding: 7px 12px;
+        font-size: 11.5px;
+    }
+
+    .card-badge {
+        font-size: 10px;
+        padding: 5px 10px;
+    }
+
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: .001ms !important;
+        transition-duration: .001ms !important;
+    }
+}

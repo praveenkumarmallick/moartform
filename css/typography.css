@@ -1,0 +1,41 @@
+/*
+   Site typography system
+   Roboto gives architectural display type a precise, neutral voice; Lato adds
+   warmth to section and project titles; Open Sans remains effortless to read
+   in longer passages; and Inter keeps compact interface text exceptionally clear.
+*/
+:root {
+    --font-display: 'Roboto', Arial, sans-serif;
+    --font-heading: 'Lato', Arial, sans-serif;
+    --font-body: 'Open Sans', Arial, sans-serif;
+    --font-ui: 'Inter', Arial, sans-serif;
+}
+
+body { font-family: var(--font-body); font-size: 16px; line-height: 1.65; }
+html, body { width: 100%; overflow-x: hidden; }
+main, section, header, footer { max-width: 100%; }
+img, picture, video, iframe { max-width: 100%; }
+input, select, textarea { max-width: 100%; }
+h1, .hero-copy h1 { font-family: var(--font-display); font-weight: 600; letter-spacing: -.035em; line-height: 1.08; }
+h2, .title { font-family: var(--font-heading); font-weight: 700; letter-spacing: -.02em; line-height: 1.16; }
+h3, h4, h5, h6, .brand { font-family: var(--font-heading); font-weight: 700; line-height: 1.25; }
+
+.main-nav a, .btn, button, input, select, textarea, .view-all-projects, .view-link { font-family: var(--font-ui); }
+.main-nav a, .btn, button { font-weight: 600; }
+.eyebrow, .card-badge, .lb-category, .project-lightbox-category, .process-num,
+.loc, .lb-location, .project-lightbox-location, figcaption, small { font-family: var(--font-ui); }
+.eyebrow, .card-badge, .lb-category, .project-lightbox-category { font-weight: 600; letter-spacing: .12em; }
+.project-card h3, .project-info h4 { font-family: var(--font-heading); font-weight: 700; }
+.project-card p, .project-info .loc, .card-body .loc { font-family: var(--font-body); }
+
+@media (max-width: 900px) {
+    body { font-size: 15.5px; }
+    h1, .hero-copy h1 { letter-spacing: -.03em; }
+    .container { padding-inline: clamp(18px, 4vw, 28px); }
+}
+
+@media (max-width: 480px) {
+    body { font-size: 15px; line-height: 1.6; }
+    .container { padding-inline: 16px; }
+    .eyebrow, .card-badge, .lb-category, .project-lightbox-category { letter-spacing: .1em; }
+}
