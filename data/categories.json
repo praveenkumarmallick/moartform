@@ -1,0 +1,46 @@
+[
+  {
+    "key": "all",
+    "label": "All"
+  },
+  {
+    "key": "residential",
+    "label": "Residential"
+  },
+  {
+    "key": "commercial",
+    "label": "Commercial"
+  },
+  {
+    "key": "interior design",
+    "label": "Interior Design"
+  },
+  {
+    "key": "renovation",
+    "label": "Renovation"
+  },
+  {
+    "key": "institutional",
+    "label": "Institutional"
+  },
+  {
+    "key": "landscape",
+    "label": "Landscape"
+  },
+  {
+    "key": "hospitality",
+    "label": "Hospitality"
+  },
+  {
+    "key": "industrial & infrastructure",
+    "label": "Industrial & Infrastructure"
+  },
+  {
+    "key": "sports architecture",
+    "label": "Sports Architecture"
+  },
+  {
+    "key": "religious architecture",
+    "label": "Religious Architecture"
+  }
+]
