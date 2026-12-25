@@ -28,6 +28,8 @@ SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co
 SUPABASE_PUBLISHABLE_KEY=YOUR_PUBLISHABLE_KEY
 ```
 
+Alternatively, use the pair `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` supplied by Supabase. The server-only pair takes precedence when set; use one complete pair and never mix credentials between projects. Keep your real values in the ignored `.env.local` file or the hosting provider environment settings.
+
 5. Configure the same variables on your hosting provider, rebuild, and deploy. The Home, Projects, and Construction pages fetch published records from Supabase on the server, with a 60-second revalidation interval. The first build and database access must succeed. A configured-but-empty database displays an empty portfolio, not stale seed projects. A configured-but-failing database causes the relevant build/request to fail rather than republishing removed or draft records.
 6. In the Supabase Table Editor, add/edit rows, set `published` to true when ready, or false to hide. Changes should appear after the next successful revalidation. No public client is granted write access.
 

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { loadProjects, normalizeProjects } from '../lib/project-source.js';
+import { loadProjects, normalizeProjects, projectConfig } from '../lib/project-source.js';
 
 test('unconfigured repository preserves all 13 project records, including missing-photo Mandap', async () => {
   const rows = await loadProjects();
@@ -31,4 +31,13 @@ test('database failures and partial config reject instead of using stale seed',a
 test('invalid or directory image values are excluded',()=>{
   const [p]=normalizeProjects([{id:1,title:'Photo',published:true,sort_order:1,images:['/images/','javascript:alert(1)','/images/photo.jpg','https://example.com/image.jpg']}]);
   assert.deepEqual(p.images,['/images/photo.jpg','https://example.com/image.jpg']);
+});
+
+test('standard Supabase Next.js environment variables work as a complete pair',()=>{
+  assert.deepEqual(projectConfig({NEXT_PUBLIC_SUPABASE_URL:' https://example.supabase.co ',NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:' sb_publishable_test '}),{url:'https://example.supabase.co',key:'sb_publishable_test'});
+});
+test('server-only pair takes precedence without silently mixing environments',()=>{
+  assert.deepEqual(projectConfig({SUPABASE_URL:'https://server.supabase.co',SUPABASE_PUBLISHABLE_KEY:'server-key',NEXT_PUBLIC_SUPABASE_URL:'https://other.supabase.co',NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:'other-key'}),{url:'https://server.supabase.co',key:'server-key'});
+  assert.throws(()=>projectConfig({SUPABASE_URL:'https://server.supabase.co',NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:'other-key'}),/Configure both SUPABASE/);
+  assert.throws(()=>projectConfig({NEXT_PUBLIC_SUPABASE_URL:'https://example.supabase.co'}),/Configure both NEXT_PUBLIC/);
 });
